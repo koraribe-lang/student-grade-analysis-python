@@ -41,11 +41,12 @@ grade calculation, data validation, and automated testing.
 All seven automated tests passed successfully
 on November 27, 2026.
 
-## Development
+## Project Purpose
 
-This educational portfolio project was developed
-with AI-assisted guidance, customized and tested
-locally using synthetic student data.
+This educational portfolio project focuses on
+student grade analysis, data validation,
+modular programming, and automated software
+testing using synthetic student data.
 
 ## Portfolio Owner
 
