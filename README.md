@@ -16,7 +16,7 @@ grade calculation, data validation, and automated testing.
 
 ## Technologies
 
-- Python 3.15.2
+- Python 3 (verified on 3.12.16)
 - Python unittest framework
 - Error handling
 - Input validation
@@ -38,8 +38,20 @@ grade calculation, data validation, and automated testing.
 
 ## Test Results
 
-All seven automated tests passed successfully
-on November 27, 2026.
+All 11 unit tests passed on Python 3.12.16. Run the commands above
+to reproduce the checks locally.
+
+## Input, output, and design
+
+`average` accepts a non-empty iterable of finite numeric grades in [0, 100].
+It iterates once over the caller's input by creating a list, which supports
+generators and leaves the caller's list untouched. This uses O(n) time and
+O(n) auxiliary space. Booleans, strings, and out-of-range values raise
+`ValueError` when supplied as grades.
+
+For input `[80, 90, 70]`, the demo prints `Average: 80.00` and `Approved`.
+The classification uses the unrounded average. Tests pin the passing threshold
+with `[60]` and `[59.99]`, and cover non-finite grades and invalid types.
 
 ## Project Purpose
 

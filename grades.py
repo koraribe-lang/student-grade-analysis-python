@@ -5,13 +5,16 @@ def average(grades):
     values = list(grades)
     if not values:
         raise ValueError('At least one grade is required')
-    if any(not isfinite(x) or not 0 <= x <= 100 for x in values):
+    try:
+        valid = all(
+            not isinstance(grade, bool) and 0 <= grade <= 100 and isfinite(grade)
+            for grade in values
+        )
+    except (TypeError, ArithmeticError) as exc:
+        raise ValueError('Grades must be finite and between 0 and 100') from exc
+    if not valid:
         raise ValueError('Grades must be finite and between 0 and 100')
     return sum(values) / len(values)
-
-if __name__ == '__main__':
-    print(f'Average: {average([80, 90, 70]):.2f}')
-
 
 def student_status(grades):
     result = average(grades)
@@ -21,4 +24,6 @@ def student_status(grades):
 
 
 if __name__ == '__main__':
-    print(student_status([80, 90, 70]))
+    demo = [80, 90, 70]
+    print(f'Average: {average(demo):.2f}')
+    print(student_status(demo))
