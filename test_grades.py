@@ -32,5 +32,24 @@ class TestStudentStatus(unittest.TestCase):
         self.assertEqual(student_status([60]), "Approved")
 
 
+    def test_just_below_passing(self):
+        self.assertEqual(student_status([59.99]), "Recovery")
+
+
+class TestGradeInput(unittest.TestCase):
+    def test_generator(self):
+        self.assertEqual(average(iter([0, 100])), 50)
+
+    def test_does_not_modify_input_list(self):
+        values = [90, 10]
+        average(values)
+        self.assertEqual(values, [90, 10])
+
+    def test_invalid_types_and_large_integer(self):
+        for bad in (True, False, "80", None, 10**400):
+            with self.subTest(value=bad), self.assertRaises(ValueError):
+                average([bad])
+
+
 if __name__ == '__main__':
     unittest.main()
